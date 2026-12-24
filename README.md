@@ -26,11 +26,11 @@
 > |---|---|
 > | **1. Click START** | Hit the green button above. Keep all defaults and create your monitoring repo (public — unlimited Actions minutes). |
 > | **2. Add URLs** | In your new repo, open `urls.txt` and add the links you never want to sleep on the free tier. Commit. |
-> | **3. Install ZeroColdStart** *(first time only)* | Click **Install** in your new repo's README, approve GitHub's confirmation, choose **All repositories**. |
+> | **3. Install ZeroColdStart** *(first time only)* | Click **Install** in your new repo's README, approve GitHub's confirmation, choose **Only select repositories** → your monitor repo. (Pick **All repositories** only if you want future clones auto-enrolled.) App access is read-only: repo contents (only `.zero-cold-start.json`), workflow dispatch, metadata — it never writes your files. |
 >
 > **All done.** The URLs in your `urls.txt` are now pinged every 5 minutes so your free apps never sleep — and the full monitoring report (status, latency, uptime, history) lives right in your repo's README.
 >
-> **Public by default, on purpose:** GitHub gives public repos unlimited free Actions minutes; private repos are capped at 2,000/month (a 5-minute schedule alone is ~2,160). So your `urls.txt` and uptime report are public — don't put secret/private URLs in it. Prefer private? Create the repo private and keep the cadence ≤10 min to stay under the cap.
+> **Public by default, on purpose:** GitHub gives public repos unlimited free Actions minutes; private repos are capped at 2,000/month. The coordinator starts a workflow run on every 5-minute tick (288 runs/day), and private jobs are billed at a 1-minute minimum — that's ~8,640 minutes/month no matter what `CADENCE_MINUTES` is set to, hitting the 2,000-minute cap in about a week. So your `urls.txt` and uptime report are public — don't put secret/private URLs in it. Private repos aren't covered by the free path yet.
 
 ```yaml
 - uses: patilakshay111/zero-cold-start@v1
