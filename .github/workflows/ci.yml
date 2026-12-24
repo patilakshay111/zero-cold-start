@@ -22,11 +22,13 @@ jobs:
           fail-on-error: false
 
       - name: Assert outputs
+        env:
+          RESULTS_JSON: ${{ steps.t.outputs.results-json }}
         run: |
           test "${{ steps.t.outputs.up }}" = "2"
           test "${{ steps.t.outputs.down }}" = "1"
           test "${{ steps.t.outputs.all-up }}" = "false"
-          echo "outputs OK: ${{ steps.t.outputs.results-json }}"
+          echo "outputs OK: $RESULTS_JSON"
 
       - name: Assert pipe URL output and summary
         env:
